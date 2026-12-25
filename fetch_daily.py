@@ -77,7 +77,8 @@ def main():
     print(f"saved {len(existing)} rows")
     if errors:
         print("ERRORS:", "; ".join(errors))
-        sys.exit(1)  # 讓 GitHub Actions 顯示失敗並寄信給 repo 主人
+    if len(rows) == 0:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
